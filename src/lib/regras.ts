@@ -35,6 +35,16 @@ export function pedidoExplicito(corpo: string): "humano" | "parar" | null {
   return null;
 }
 
+/**
+ * Pedido que vale. Mensagem de pessoa: o pedido explícito. Resposta automática: só a recusa inequívoca
+ * (menu e boas-vindas dizem "não envie áudio/comprovante" e oferecem atendente), e ela vale mesmo ao lado de "humano".
+ */
+export function pedidoQueVale(corpo: string, automatica: boolean): "humano" | "parar" | null {
+  if (!automatica) return pedidoExplicito(corpo);
+  const t = normalizar(corpo);
+  return /\b(nao (tenho|temos) interesse|sem interesse|pare de (me )?(mandar|enviar)|remova meu (numero|contato)|nao (me )?(mande|envie) mais (nada|mensage(m|ns)\b(?! (de|em|por) (voz|audio)\b| de (uma|duas)\b)))/.test(t) ? "parar" : null;
+}
+
 /** Meia-noite de hoje no fuso escolhido (padrão: São Paulo). */
 export function inicioDoDia(agora = new Date(), fuso = process.env.TZ_NEGOCIO || "America/Sao_Paulo"): Date {
   const dia = new Intl.DateTimeFormat("en-CA", { timeZone: fuso }).format(agora);

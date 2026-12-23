@@ -93,7 +93,7 @@ model Evento {
   negocio    Negocio  @relation(fields: [negocioId], references: [id], onDelete: Cascade)
   /// RASTRO | PREVIAS | CONVERSA | CHECKOUT | VOCE | AGENTE
   agente     String
-  /// BUSCA | NEGOCIO_CRIADO | PREVIA_GERADA | MENSAGEM_ENVIADA | RESPOSTA_RECEBIDA | ETAPA_MUDOU | COBRANCA | PAGAMENTO | NOTA
+  /// BUSCA | NEGOCIO_CRIADO | PREVIA_GERADA | MENSAGEM_ENVIADA | ENVIO_RESERVADO | RESPOSTA_RECEBIDA | ETAPA_MUDOU | COBRANCA | PAGAMENTO | NOTA
   tipo       String
   texto      String
   /// Id da mensagem no provedor de WhatsApp (evita gravar duas vezes).
